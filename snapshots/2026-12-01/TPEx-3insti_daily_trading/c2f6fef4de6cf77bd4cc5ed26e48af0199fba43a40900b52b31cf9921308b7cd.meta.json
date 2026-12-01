@@ -1,0 +1,57 @@
+{
+  "source": "TPEx-3insti_daily_trading",
+  "url": "https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading",
+  "dataset": "https://data.gov.tw/dataset/11856",
+  "license": "https://data.gov.tw/license",
+  "attribution": {
+    "provider": "金融監督管理委員會證券期貨局",
+    "publisher": "證券櫃檯買賣中心",
+    "year": "2026",
+    "dataset_title": "上櫃股票三大法人買賣明細資訊",
+    "release": "OpenAPI 快照，未標示資料集版號",
+    "notice": "此開放資料依政府資料開放授權條款第 1 版釋出，遵守條款即可利用。"
+  },
+  "date_kind": "trade_date",
+  "payload_dates": {
+    "Date": [
+      "2026-12-01"
+    ]
+  },
+  "observed_date_taipei": "2026-12-01",
+  "bytes": 852189,
+  "sha256": "c2f6fef4de6cf77bd4cc5ed26e48af0199fba43a40900b52b31cf9921308b7cd",
+  "rows": 900,
+  "fields": [
+    "Date",
+    "SecuritiesCompanyCode",
+    "CompanyName",
+    "Foreign Investors include Mainland Area Investors (Foreign Dealers excluded)-Total Buy",
+    " Foreign Investors include Mainland Area Investors (Foreign Dealers excluded)-Total Sell",
+    "Foreign Investors include Mainland Area Investors (Foreign Dealers excluded)-Difference",
+    "Foreign Dealers-Total Buy",
+    "Foreign Dealers-TotalSell",
+    "ForeignDealers-Difference",
+    "ForeignInvestorsIncludeMainlandAreaInvestors-TotalBuy",
+    "ForeignInvestorsIncludeMainlandAreaInvestors-TotalSell",
+    "ForeignInvestorsInclude MainlandAreaInvestors-Difference",
+    "SecuritiesInvestmentTrustCompanies-TotalBuy",
+    "SecuritiesInvestmentTrustCompanies-TotalSell",
+    "SecuritiesInvestmentTrustCompanies-Difference",
+    "Dealers-TotalBuy",
+    "Dealers-TotalSell",
+    "Dealers-Difference",
+    "Dealers -TotalSell",
+    "TotalDifference"
+  ],
+  "trade_date": "2026-12-01",
+  "raw_path": "snapshots/2026-12-01/TPEx-3insti_daily_trading/c2f6fef4de6cf77bd4cc5ed26e48af0199fba43a40900b52b31cf9921308b7cd.json",
+  "http_status": 200,
+  "retrieved_at_utc": "2026-12-01T10:06:40.717568+00:00",
+  "headers": {
+    "date": "Tue, 01 Dec 2026 10:06:39 GMT",
+    "last-modified": "Tue, 01 Dec 2026 10:00:19 GMT",
+    "etag": "\"6b0e9ab3-d00dd\"",
+    "content-type": "application/json",
+    "content-length": "852189"
+  }
+}
