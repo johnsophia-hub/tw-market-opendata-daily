@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import time
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zoneinfo import ZoneInfo
 
@@ -74,6 +75,7 @@ SOURCES = {
 MAX_BYTES = 4 * 1024 * 1024
 TAIPEI = ZoneInfo("Asia/Taipei")
 LICENSE = "https://data.gov.tw/license"
+RETRY_DELAYS = (10, 30)  # 每個端點失敗後等 10 秒、30 秒各重試一次
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -184,12 +186,26 @@ def main():
     args = parser.parse_args()
     failed = False
     for source in SOURCES:
-        try:
-            capture(source, args.out)
-        except (OSError, HTTPException, ValueError, TypeError) as exc:
+        error = None
+        for attempt, delay in enumerate((0,) + RETRY_DELAYS, 1):
+            if delay:
+                time.sleep(delay)
+            try:
+                capture(source, args.out)
+                error = None
+                break
+            except (OSError, HTTPException, ValueError, TypeError) as exc:
+                error = f"{type(exc).__name__}: {exc}"
+                print(f"{source} (attempt {attempt}): {error}", file=sys.stderr, flush=True)
+        if error is not None:
             failed = True
-            print(f"{source}: {exc}", file=sys.stderr)
+            # 讓失敗的端點與原因出現在 Actions 註記和失敗通知信裡
+            print(f"::error title={source}::{annotation(error)}", flush=True)
     return int(failed)
+
+
+def annotation(text):
+    return text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
 
 
 if __name__ == "__main__":
