@@ -1,0 +1,51 @@
+{
+  "source": "TWSE-TWT88U",
+  "url": "https://openapi.twse.com.tw/v1/exchangeReport/TWT88U",
+  "dataset": "https://data.gov.tw/dataset/11659",
+  "license": "https://data.gov.tw/license",
+  "attribution": {
+    "provider": "金融監督管理委員會證券期貨局",
+    "publisher": "臺灣證券交易所",
+    "year": "2026",
+    "dataset_title": "升降幅度/首五日無漲跌幅 > 首五日無漲跌幅",
+    "release": "OpenAPI 快照，未標示資料集版號",
+    "notice": "此開放資料依政府資料開放授權條款第 1 版釋出，遵守條款即可利用。"
+  },
+  "date_kind": "first_five_trading_days",
+  "payload_dates": {
+    "1stTradingDate": [
+      "2026-12-18"
+    ],
+    "5thTradingDate": [
+      "2026-12-24"
+    ]
+  },
+  "observed_date_taipei": "2026-12-19",
+  "bytes": 281,
+  "sha256": "93ffcee7c2a451f73f1b182bfaab07dbae984dc1d77638d08992339ac18c5ecb",
+  "rows": 1,
+  "fields": [
+    "SecurCode",
+    "SecurName",
+    "1stTradingDate",
+    "5thTradingDate",
+    "PriceUnderwritten",
+    "OverAllotmentShares",
+    "Code",
+    "Name",
+    "BuySell",
+    "TradingPrice",
+    "TradingVolume",
+    "AccTradingVolume"
+  ],
+  "raw_path": "observations/2026-12-19/TWSE-TWT88U/93ffcee7c2a451f73f1b182bfaab07dbae984dc1d77638d08992339ac18c5ecb.json",
+  "http_status": 200,
+  "retrieved_at_utc": "2026-12-19T00:49:12.827727+00:00",
+  "headers": {
+    "date": "Sat, 19 Dec 2026 00:49:12 GMT",
+    "last-modified": "Fri, 18 Dec 2026 21:21:56 GMT",
+    "etag": "\"6b25a3f4-119\"",
+    "content-type": "application/json",
+    "content-length": "281"
+  }
+}
