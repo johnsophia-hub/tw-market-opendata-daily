@@ -1,0 +1,48 @@
+{
+  "source": "TWSE-STOCK_DAY_ALL",
+  "url": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
+  "dataset": "https://data.gov.tw/dataset/11549",
+  "license": "https://data.gov.tw/license",
+  "attribution": {
+    "provider": "金融監督管理委員會證券期貨局",
+    "publisher": "臺灣證券交易所",
+    "year": "2026",
+    "dataset_title": "盤後資訊 > 個股日成交資訊",
+    "release": "OpenAPI 快照，未標示資料集版號",
+    "notice": "此開放資料依政府資料開放授權條款第 1 版釋出，遵守條款即可利用。"
+  },
+  "date_kind": "trade_date",
+  "payload_dates": {
+    "Date": [
+      "2026-12-21"
+    ]
+  },
+  "observed_date_taipei": "2026-12-22",
+  "bytes": 323871,
+  "sha256": "409d89fe546ee27327964b15e89a0e48c894949f42cb93305a2ce3cfd41260b3",
+  "rows": 1405,
+  "fields": [
+    "Date",
+    "Code",
+    "Name",
+    "TradeVolume",
+    "TradeValue",
+    "OpeningPrice",
+    "HighestPrice",
+    "LowestPrice",
+    "ClosingPrice",
+    "Change",
+    "Transaction"
+  ],
+  "trade_date": "2026-12-21",
+  "raw_path": "snapshots/2026-12-21/TWSE-STOCK_DAY_ALL/409d89fe546ee27327964b15e89a0e48c894949f42cb93305a2ce3cfd41260b3.json",
+  "http_status": 200,
+  "retrieved_at_utc": "2026-12-21T22:44:05.343558+00:00",
+  "headers": {
+    "date": "Mon, 21 Dec 2026 22:44:04 GMT",
+    "last-modified": "Mon, 21 Dec 2026 21:20:44 GMT",
+    "etag": "\"6b29982c-4f11f\"",
+    "content-type": "application/json",
+    "content-length": "323871"
+  }
+}
