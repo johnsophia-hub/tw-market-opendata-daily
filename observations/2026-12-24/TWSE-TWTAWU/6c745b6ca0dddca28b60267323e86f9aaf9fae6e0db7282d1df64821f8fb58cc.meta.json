@@ -1,0 +1,46 @@
+{
+  "source": "TWSE-TWTAWU",
+  "url": "https://openapi.twse.com.tw/v1/exchangeReport/TWTAWU",
+  "dataset": "https://data.gov.tw/dataset/11677",
+  "license": "https://data.gov.tw/license",
+  "attribution": {
+    "provider": "金融監督管理委員會證券期貨局",
+    "publisher": "臺灣證券交易所",
+    "year": "2026",
+    "dataset_title": "盤後資訊 > 暫停交易證券",
+    "release": "OpenAPI 快照，未標示資料集版號",
+    "notice": "此開放資料依政府資料開放授權條款第 1 版釋出，遵守條款即可利用。"
+  },
+  "date_kind": "halt_and_resumption",
+  "payload_dates": {
+    "TradingHaltDate": [
+      "2026-12-16"
+    ],
+    "TradingResumptionDate": [
+      "2026-12-17"
+    ]
+  },
+  "observed_date_taipei": "2026-12-24",
+  "bytes": 4949,
+  "sha256": "6c745b6ca0dddca28b60267323e86f9aaf9fae6e0db7282d1df64821f8fb58cc",
+  "rows": 27,
+  "fields": [
+    "Number",
+    "Code",
+    "Name",
+    "TradingHaltDate",
+    "TradingHaltTime",
+    "TradingResumptionDate",
+    "TradingResumptionTime"
+  ],
+  "raw_path": "observations/2026-12-24/TWSE-TWTAWU/6c745b6ca0dddca28b60267323e86f9aaf9fae6e0db7282d1df64821f8fb58cc.json",
+  "http_status": 200,
+  "retrieved_at_utc": "2026-12-23T19:13:53.669282+00:00",
+  "headers": {
+    "date": "Wed, 23 Dec 2026 19:13:53 GMT",
+    "last-modified": "Tue, 22 Dec 2026 21:23:05 GMT",
+    "etag": "\"6b2aea39-1355\"",
+    "content-type": "application/json",
+    "content-length": "4949"
+  }
+}
