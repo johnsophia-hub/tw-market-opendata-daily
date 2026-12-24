@@ -1,0 +1,61 @@
+{
+  "source": "TPEx-exright_prepost",
+  "url": "https://www.tpex.org.tw/openapi/v1/tpex_exright_prepost",
+  "dataset": "https://data.gov.tw/dataset/11634",
+  "license": "https://data.gov.tw/license",
+  "attribution": {
+    "provider": "金融監督管理委員會證券期貨局",
+    "publisher": "證券櫃檯買賣中心",
+    "year": "2026",
+    "dataset_title": "上櫃股票除權除息預告表",
+    "release": "OpenAPI 快照，未標示資料集版號",
+    "notice": "此開放資料依政府資料開放授權條款第 1 版釋出，遵守條款即可利用。"
+  },
+  "date_kind": "ex_date",
+  "payload_dates": {
+    "ExRrightsExDividendDate": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-21",
+      "2026-12-23",
+      "2026-12-24",
+      "2026-12-28",
+      "2026-12-29",
+      "2026-12-31",
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-11"
+    ]
+  },
+  "observed_date_taipei": "2026-12-24",
+  "bytes": 29834,
+  "sha256": "866d6ae9f547521688463b0fd06f40b5fc9e1d1987733310a1390009ebe2a6bd",
+  "rows": 68,
+  "fields": [
+    "ExRrightsExDividendDate",
+    "SecuritiesCompanyCode",
+    "CompanyName",
+    "ExRrightsExDividend",
+    "StockDividendRatio",
+    "SubscriptionRatioToNewSharesIssued",
+    "SubscriptionPricePerShare",
+    "CashDividend",
+    "AllocatedForPublicUnderwriting",
+    "SubscribedByEmployees",
+    "SubscribedByExistingShareholders",
+    "SubscribedProRataInThousandShares"
+  ],
+  "raw_path": "observations/2026-12-24/TPEx-exright_prepost/866d6ae9f547521688463b0fd06f40b5fc9e1d1987733310a1390009ebe2a6bd.json",
+  "http_status": 200,
+  "retrieved_at_utc": "2026-12-24T11:39:15.315777+00:00",
+  "headers": {
+    "date": "Thu, 24 Dec 2026 11:39:15 GMT",
+    "last-modified": "Thu, 24 Dec 2026 10:00:14 GMT",
+    "etag": "\"6b2ced2e-748a\"",
+    "content-type": "application/json",
+    "content-length": "29834"
+  }
+}
