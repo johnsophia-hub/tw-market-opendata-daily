@@ -23,8 +23,10 @@ class Source:
     date_kind: str
     date_fields: tuple[str, ...]
     required_fields: tuple[str, ...]
+    month_field: str | None = None  # 月報：以資料年月歸檔，內容不變就不會每天重存
 
 
+MONTHLY_REVENUE = ("公司代號", "營業收入-當月營收", "營業收入-上月營收", "營業收入-去年當月營收", "累計營業收入-當月累計營收")
 SOURCES = {
     "TWSE-STOCK_DAY_ALL": Source(
         "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
@@ -71,6 +73,14 @@ SOURCES = {
         11856, "上櫃股票三大法人買賣明細資訊", "trade_date", ("Date",),
         ("SecuritiesCompanyCode", "TotalDifference"),
     ),
+    "TWSE-t187ap05_L": Source(
+        "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+        18420, "上市公司每月營業收入彙總表", "report_date", ("出表日期",), MONTHLY_REVENUE, "資料年月",
+    ),
+    "TPEx-mopsfin_t187ap05_O": Source(
+        "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O",
+        56510, "上櫃公司每月營業收入彙總表", "report_date", ("出表日期",), MONTHLY_REVENUE, "資料年月",
+    ),
 }
 MAX_BYTES = 4 * 1024 * 1024
 TAIPEI = ZoneInfo("Asia/Taipei")
@@ -89,6 +99,12 @@ def roc_date(stamp):
     return date(int(stamp[:3]) + 1911, int(stamp[3:5]), int(stamp[5:])).isoformat()
 
 
+def roc_month(stamp):
+    if not isinstance(stamp, str) or not re.fullmatch(r"[0-9]{5}", stamp):
+        raise ValueError("expected a five-digit ROC month")
+    return date(int(stamp[:3]) + 1911, int(stamp[3:]), 1).isoformat()[:7]
+
+
 def payload_date(source, stamp):
     if source == "TPEx-exright_daily" and isinstance(stamp, str) and re.fullmatch(r"[0-9]{8}", stamp):
         return date(int(stamp[:4]), int(stamp[4:6]), int(stamp[6:])).isoformat()
@@ -100,7 +116,7 @@ def summarize(source, body, retrieved_at):
     rows = json.loads(body)
     if not isinstance(rows, list):
         raise ValueError("expected a JSON array")
-    required = set(spec.date_fields + spec.required_fields)
+    required = set(spec.date_fields + spec.required_fields + ((spec.month_field,) if spec.month_field else ()))
     if not all(isinstance(row, dict) and required.issubset(row) for row in rows):
         raise ValueError("required OpenAPI fields missing")
     observed_date = retrieved_at.astimezone(TAIPEI).date().isoformat()
@@ -114,7 +130,7 @@ def summarize(source, body, retrieved_at):
             dates.add(payload_date(source, value))
         payload_dates[field] = sorted(dates)
 
-    if not rows and spec.date_kind in ("trade_date", "calendar_date"):
+    if not rows and spec.date_kind in ("trade_date", "calendar_date", "report_date"):
         raise ValueError("expected a nonempty report")
     meta = {
         "source": source,
@@ -146,6 +162,12 @@ def summarize(source, body, retrieved_at):
             raise ValueError("expected exactly one nonfuture trading date")
         meta["trade_date"] = dates[0]
         directory = Path("snapshots") / dates[0]
+    elif spec.month_field:
+        months = sorted({roc_month(row[spec.month_field]) for row in rows})
+        if months[-1] > observed_date[:7] or payload_dates["出表日期"][-1] > observed_date:
+            raise ValueError("expected a nonfuture report")
+        meta["data_months"] = months
+        directory = Path("monthly") / months[-1]
     else:
         directory = Path("observations") / observed_date
     meta["raw_path"] = (directory / source / f'{meta["sha256"]}.json').as_posix()

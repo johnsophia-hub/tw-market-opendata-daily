@@ -67,10 +67,10 @@ jobs:
             want="$(basename "$raw" .json)"; got="$(sha256sum "$raw" | cut -d' ' -f1)"
             [ "$want" = "$got" ] || { echo "::error::hash mismatch: $raw"; status=1; }
             [ -f "${raw%.json}.meta.json" ] || { echo "::error::no sidecar: $raw"; status=1; }
-          done < <(find snapshots observations -type f -name '*.json' ! -name '*.meta.json' 2>/dev/null | sort)
+          done < <(find snapshots observations monthly -type f -name '*.json' ! -name '*.meta.json' 2>/dev/null | sort)
           while read -r meta; do
             [ -f "${meta%.meta.json}.json" ] || { echo "::error::sidecar without its file: $meta"; status=1; }
-          done < <(find snapshots observations -type f -name '*.meta.json' 2>/dev/null | sort)
+          done < <(find snapshots observations monthly -type f -name '*.meta.json' 2>/dev/null | sort)
           exit $status
 
       - name: Commit and push only the files added in this run
