@@ -1,0 +1,53 @@
+{
+  "source": "TWSE-t187ap05_L",
+  "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+  "dataset": "https://data.gov.tw/dataset/18420",
+  "license": "https://data.gov.tw/license",
+  "attribution": {
+    "provider": "金融監督管理委員會證券期貨局",
+    "publisher": "臺灣證券交易所",
+    "year": "2026",
+    "dataset_title": "上市公司每月營業收入彙總表",
+    "release": "OpenAPI 快照，未標示資料集版號",
+    "notice": "此開放資料依政府資料開放授權條款第 1 版釋出，遵守條款即可利用。"
+  },
+  "date_kind": "report_date",
+  "payload_dates": {
+    "出表日期": [
+      "2026-12-17"
+    ]
+  },
+  "observed_date_taipei": "2026-12-25",
+  "bytes": 611776,
+  "sha256": "2b189d647b7f4b910a83b171246efbfb5f93e6c4007092a5eeddeaf43a70a219",
+  "rows": 1090,
+  "fields": [
+    "出表日期",
+    "資料年月",
+    "公司代號",
+    "公司名稱",
+    "產業別",
+    "營業收入-當月營收",
+    "營業收入-上月營收",
+    "營業收入-去年當月營收",
+    "營業收入-上月比較增減(%)",
+    "營業收入-去年同月增減(%)",
+    "累計營業收入-當月累計營收",
+    "累計營業收入-去年累計營收",
+    "累計營業收入-前期比較增減(%)",
+    "備註"
+  ],
+  "data_months": [
+    "2026-11"
+  ],
+  "raw_path": "monthly/2026-11/TWSE-t187ap05_L/2b189d647b7f4b910a83b171246efbfb5f93e6c4007092a5eeddeaf43a70a219.json",
+  "http_status": 200,
+  "retrieved_at_utc": "2026-12-25T09:56:49.349229+00:00",
+  "headers": {
+    "date": "Fri, 25 Dec 2026 09:56:48 GMT",
+    "last-modified": "Thu, 24 Dec 2026 21:24:40 GMT",
+    "etag": "\"6b2d8d98-955c0\"",
+    "content-type": "application/json",
+    "content-length": "611776"
+  }
+}

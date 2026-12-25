@@ -1,0 +1,53 @@
+{
+  "source": "TPEx-mopsfin_t187ap05_O",
+  "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O",
+  "dataset": "https://data.gov.tw/dataset/56510",
+  "license": "https://data.gov.tw/license",
+  "attribution": {
+    "provider": "金融監督管理委員會證券期貨局",
+    "publisher": "證券櫃檯買賣中心",
+    "year": "2026",
+    "dataset_title": "上櫃公司每月營業收入彙總表",
+    "release": "OpenAPI 快照，未標示資料集版號",
+    "notice": "此開放資料依政府資料開放授權條款第 1 版釋出，遵守條款即可利用。"
+  },
+  "date_kind": "report_date",
+  "payload_dates": {
+    "出表日期": [
+      "2026-12-17"
+    ]
+  },
+  "observed_date_taipei": "2026-12-25",
+  "bytes": 502811,
+  "sha256": "65de78d852f20d6fc9ee42f5adccb62fa2f10dd3c0b09212d8302759d5ff0d99",
+  "rows": 900,
+  "fields": [
+    "出表日期",
+    "資料年月",
+    "公司代號",
+    "公司名稱",
+    "產業別",
+    "營業收入-當月營收",
+    "營業收入-上月營收",
+    "營業收入-去年當月營收",
+    "營業收入-上月比較增減(%)",
+    "營業收入-去年同月增減(%)",
+    "累計營業收入-當月累計營收",
+    "累計營業收入-去年累計營收",
+    "累計營業收入-前期比較增減(%)",
+    "備註"
+  ],
+  "data_months": [
+    "2026-11"
+  ],
+  "raw_path": "monthly/2026-11/TPEx-mopsfin_t187ap05_O/65de78d852f20d6fc9ee42f5adccb62fa2f10dd3c0b09212d8302759d5ff0d99.json",
+  "http_status": 200,
+  "retrieved_at_utc": "2026-12-25T09:56:56.565598+00:00",
+  "headers": {
+    "date": "Fri, 25 Dec 2026 09:56:53 GMT",
+    "last-modified": "Fri, 25 Dec 2026 08:04:45 GMT",
+    "etag": "\"6b2e239d-7ac1b\"",
+    "content-type": "application/json",
+    "content-length": "502811"
+  }
+}
