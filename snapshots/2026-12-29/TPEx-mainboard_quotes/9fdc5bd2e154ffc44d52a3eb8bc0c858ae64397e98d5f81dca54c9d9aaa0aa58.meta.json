@@ -1,0 +1,53 @@
+{
+  "source": "TPEx-mainboard_quotes",
+  "url": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes",
+  "dataset": "https://data.gov.tw/dataset/11371",
+  "license": "https://data.gov.tw/license",
+  "attribution": {
+    "provider": "金融監督管理委員會證券期貨局",
+    "publisher": "證券櫃檯買賣中心",
+    "year": "2026",
+    "dataset_title": "上櫃股票收盤行情",
+    "release": "OpenAPI 快照，未標示資料集版號",
+    "notice": "此開放資料依政府資料開放授權條款第 1 版釋出，遵守條款即可利用。"
+  },
+  "date_kind": "trade_date",
+  "payload_dates": {
+    "Date": [
+      "2026-12-29"
+    ]
+  },
+  "observed_date_taipei": "2026-12-29",
+  "bytes": 361878,
+  "sha256": "9fdc5bd2e154ffc44d52a3eb8bc0c858ae64397e98d5f81dca54c9d9aaa0aa58",
+  "rows": 1028,
+  "fields": [
+    "Date",
+    "SecuritiesCompanyCode",
+    "CompanyName",
+    "Close",
+    "Change",
+    "Open",
+    "High",
+    "Low",
+    "TradingShares",
+    "TransactionAmount",
+    "TransactionNumber",
+    "LatestBidPrice",
+    "LatesAskPrice",
+    "Capitals",
+    "NextLimitUp",
+    "NextLimitDown"
+  ],
+  "trade_date": "2026-12-29",
+  "raw_path": "snapshots/2026-12-29/TPEx-mainboard_quotes/9fdc5bd2e154ffc44d52a3eb8bc0c858ae64397e98d5f81dca54c9d9aaa0aa58.json",
+  "http_status": 200,
+  "retrieved_at_utc": "2026-12-29T12:44:22.465658+00:00",
+  "headers": {
+    "date": "Tue, 29 Dec 2026 12:44:14 GMT",
+    "last-modified": "Tue, 29 Dec 2026 12:00:07 GMT",
+    "etag": "\"6b33a0c7-58596\"",
+    "content-type": "application/json",
+    "content-length": "361878"
+  }
+}
