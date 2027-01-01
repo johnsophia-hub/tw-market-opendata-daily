@@ -1,0 +1,57 @@
+{
+  "source": "TWSE-TWT48U_ALL",
+  "url": "https://openapi.twse.com.tw/v1/exchangeReport/TWT48U_ALL",
+  "dataset": "https://data.gov.tw/dataset/89748",
+  "license": "https://data.gov.tw/license",
+  "attribution": {
+    "provider": "金融監督管理委員會證券期貨局",
+    "publisher": "臺灣證券交易所",
+    "year": "2027",
+    "dataset_title": "上市股票除權除息預告表",
+    "release": "OpenAPI 快照，未標示資料集版號",
+    "notice": "此開放資料依政府資料開放授權條款第 1 版釋出，遵守條款即可利用。"
+  },
+  "date_kind": "ex_date",
+  "payload_dates": {
+    "Date": [
+      "2026-12-30",
+      "2026-12-31",
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-07",
+      "2027-01-15",
+      "2027-01-18",
+      "2027-01-19",
+      "2027-01-22"
+    ]
+  },
+  "observed_date_taipei": "2027-01-01",
+  "bytes": 6125,
+  "sha256": "17f7496996acf1a6f3b301cadd2f6a0e5d713a60a89224da783ce335bd325ea9",
+  "rows": 22,
+  "fields": [
+    "Date",
+    "Code",
+    "Name",
+    "Exdividend",
+    "StockDividendRatio",
+    "SubscriptionRatio",
+    "SubscriptionPricePerShare",
+    "CashDividend",
+    "SharesOffered",
+    "SharesEmpOwner",
+    "SharesholderOwner",
+    "StockHoldingRatio"
+  ],
+  "raw_path": "observations/2027-01-01/TWSE-TWT48U_ALL/17f7496996acf1a6f3b301cadd2f6a0e5d713a60a89224da783ce335bd325ea9.json",
+  "http_status": 200,
+  "retrieved_at_utc": "2027-01-01T01:59:43.066537+00:00",
+  "headers": {
+    "date": "Fri, 01 Jan 2027 01:59:43 GMT",
+    "last-modified": "Thu, 31 Dec 2026 21:29:01 GMT",
+    "etag": "\"6b36c91d-17ed\"",
+    "content-type": "application/json",
+    "content-length": "6125"
+  }
+}
